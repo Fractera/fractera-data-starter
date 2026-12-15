@@ -121,6 +121,52 @@
               "callers": [
                 "*"
               ]
+            },
+            {
+              "skill": "element-place",
+              "protocol": "http",
+              "method": "GET",
+              "path": "/db/elements/:id",
+              "key": "X-Data-Secret",
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "held": {
+                  "count": 3,
+                  "bytes": 4680952
+                }
+              },
+              "errors": {
+                "400": "bad-element-id: not ^[a-z][a-z0-9]{4,23}$ or the node",
+                "401": "no key",
+                "403": "node-key-only / not-for-an-element: an element key, a session or a wrong key"
+              },
+              "callers": [
+                "core"
+              ]
+            },
+            {
+              "skill": "element-place",
+              "protocol": "http",
+              "method": "DELETE",
+              "path": "/db/elements/:id",
+              "key": "X-Data-Secret",
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "removed": {
+                  "count": 3,
+                  "bytes": 4680952
+                }
+              },
+              "errors": {
+                "400": "bad-element-id: not ^[a-z][a-z0-9]{4,23}$ or the node",
+                "401": "no key",
+                "403": "node-key-only / not-for-an-element: an element key, a session or a wrong key"
+              },
+              "callers": [
+                "core"
+              ]
             }
           ],
           "consumes": [
@@ -361,6 +407,28 @@
       ],
       "examples": [
         "Save this hero section for everyone"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "element-place",
+      "name": "An element's place in the data store",
+      "description": "what this store keeps of one element (its own database data/elements/<id>.db with -wal and -shm) and removing all of it when the element is deleted; node data key only, the node's data.db is never touched. Not over A2A: an HTTP door — GET and DELETE /db/elements/:id (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "data",
+        "element",
+        "delete",
+        "cleanup",
+        "http-door"
+      ],
+      "examples": [
+        "How much does this store keep of element dqtfc?",
+        "Remove everything this store keeps of element dqtfc"
       ],
       "inputModes": [
         "application/json"

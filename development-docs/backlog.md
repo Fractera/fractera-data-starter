@@ -14,3 +14,4 @@ Format, one line per item, address first:
 ```
 - `<path or page>` — <what is missing> · <why it is not done; the person's word if any> · <date>
 ```
+- `next.config.ts` (`.next-a/standalone/data/`) — the standalone build copies `data/` (node data.db and every `data/elements/*.db`) by file tracing; the copies are never read (paths start at the absolute `ELEMENT_DIR`) and are replaced at the next build of that slot, but a deleted element's file lingers there until then · fix: `outputFileTracingExcludes` for `./data/**`, not in step 978's plan · 2026-12-15

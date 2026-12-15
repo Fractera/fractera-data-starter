@@ -97,7 +97,8 @@
     "test:callers": "node lib/callers/callers.test.mjs",
     "check:callers": "node scripts/check-callers.mjs",
     "test:check-callers": "node scripts/check-callers.test.mjs",
-    "test:ask-person-for": "node scripts/ask-person-for.test.mjs"
+    "test:ask-person-for": "node scripts/ask-person-for.test.mjs",
+    "test:element-place": "node lib/data-store/element-place.test.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",

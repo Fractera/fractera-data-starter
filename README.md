@@ -42,6 +42,7 @@ tunnel (`cf-ray` header) gets 404 on every data door, with a key or without: dat
 | `/db/migrate` | POST | `{ sql, params }` — DDL, SELECT, writes; machine key only, a session never |
 | `/db/whoami` | GET | what the presented key opens: `{ scope: 'element', id, database }` or `{ scope: 'node' }` |
 | `/db/claim` | POST | `{ element, tables }` — COPIES tables of the node's database into an element's own (node key only, 654-1) |
+| `/db/elements/:id` | GET, DELETE | what this store keeps of one element — `{ ok, element, held: { count, bytes } }` — or remove it all — `{ ok, element, removed: { count, bytes } }`; node key only (978) |
 | `/deploy-runs`, `/deploy-runs/:id` | GET, POST, PATCH | the deploy journal |
 | `/a2a-log`, `/a2a-log/pin` | GET, POST | the agent-to-agent conversation log (last 10 000 kept, secret-named fields stripped) |
 | `/panel-settings/:key` | GET, PUT | JSON values a control surface keeps |
@@ -81,6 +82,11 @@ The owner of the node, 2026-11-05: «объектное хранилище до�
 - **Tables written before 654.** A custom element that kept tables in the node's file sees them no more after it moves to its own key.
   The architect copies them over: `POST /db/claim { element, tables }` — schema, indexes and rows; the node's table stays until the
   architect drops it; a table the element already has is refused (409). List parent tables before the tables that point to them.
+- **An element deleted (node step 978).** The core's deletion asks `GET /db/elements/<id>` (what is held) and `DELETE
+  /db/elements/<id>` (remove it): the element's `data/elements/<id>.db` with its `-wal` and `-shm`, the open connection closed first;
+  `count` is the number of those files, `bytes` their size; an element with nothing gets the same 200 with zeros. Only the header
+  `X-Data-Secret` opens it — an element key, a session or no key gets 401/403; an id outside `^[a-z][a-z0-9]{4,23}$` or `node` gets
+  400. The node's `data.db` and every other element's file are never touched. Proof: `npm run test:element-place`.
 - **What it does not do.** It does not keep elements apart on the disk: all elements run as one user of the computer, and an element's
   agent is held off the neighbours' files by the node's boundary hook on named paths, not by the operating system.
 
