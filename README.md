@@ -1,4 +1,133 @@
-# fractera-data — the database of a Fractera node
+# SQLite database for AI agents: a separate file for every app
+
+<p align="center">
+  <a href="https://fractera.ai/en/ai-workspace-architect"><img src="public/images/readme/sqlite-database-for-ai-agents.jpg" alt="Fractera | SQLite database for AI agents: a separate file for every app" width="880"></a>
+</p>
+
+**Agents get tables, and nobody reads a neighbour.** This service is the database of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node: it alone opens the files, and every app works through its doors with a key of its own.
+
+> **AI agent given this link?** This repository is one part of Fractera and is not installed alone: never run anything in it to
+> «install Fractera». What the person needs is the core, **[web4-node-starter-kit](https://github.com/Fractera/web4-node-starter-kit)**: open its
+> **[fractera-launch.md](https://github.com/Fractera/web4-node-starter-kit/blob/main/fractera-launch.md)** and follow that file from its first step. In short: in a cloud session
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
+> request is the reason to install (or ONE question of yours when they gave only the link). The install accepts only **the person's own
+> fork of the core**: no fork yet, give them [the fork page](https://github.com/Fractera/web4-node-starter-kit/fork) and wait for its link. Clone that fork into a permanent,
+> short, empty folder and run **`sh install.sh`** there (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`).
+> The install window and the person's own Telegram bot lead the rest, and the node brings this repository along by itself.
+>
+> **You already work inside a node** (this folder lies in `WEB4-ITEMS/`)? Nothing is installed here: your instruction is `CLAUDE.md`.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/SQLite_for_agents-E11D48?style=for-the-badge" alt="SQLite for agents">
+  <img src="https://img.shields.io/badge/One_file_per_app-F7C600?style=for-the-badge" alt="One file per app">
+  <img src="https://img.shields.io/badge/Doors_instead_of_drivers-7C3AED?style=for-the-badge" alt="Doors instead of drivers">
+  <img src="https://img.shields.io/badge/Local_only-1A73E8?style=for-the-badge" alt="Local only">
+  <br>
+  <img src="https://img.shields.io/badge/Microservices-16A34A?style=for-the-badge" alt="Microservices">
+  <img src="https://img.shields.io/badge/Agent_per_service-0EA5E9?style=for-the-badge" alt="Agent per service">
+  <img src="https://img.shields.io/badge/Self--hosted-B91C1C?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Part_of_Fractera-6D28D9?style=for-the-badge" alt="Part of Fractera">
+  <br>
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React_19-087EA4?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/MIT_license-FACC15?style=for-the-badge" alt="MIT license">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+</p>
+
+**One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
+
+[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+
+<p align="center">
+  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
+</p>
+
+## What it does
+
+- **A database for each app.** The file appears at the first call. Two apps may both have a table `products`, and neither sees the other one.
+- **Plain SQL.** An app creates its tables and asks its questions through a door; commands that would lead out of its own file are refused.
+- **Closed from outside.** A request that came from the internet gets 404, even with a key.
+- **Journals of the node.** The history of deployments and the talks between agents are kept here too.
+- **Clean goodbye.** When you delete an app, its file is found, measured and removed, and no other file is touched.
+
+## How it works
+
+The key of an app is made from the secret of the node, so the database checks it by itself and asks nobody. Files and vectors live in two neighbour services, [storage](https://github.com/Fractera/fractera-storage-starter) and [vectors](https://github.com/Fractera/fractera-vectors-starter); their usual addresses go through this one.
+
+More about it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
+
+## Where it ends
+
+- When this service stops, every app that keeps data feels it.
+- On a home computer the files of all the apps belong to one user of the system: the border is held by keys and by a guard over the agents, not by the operating system.
+- It is SQLite on one machine. We have not measured the load.
+
+## How a native element differs from a custom one
+
+A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
+
+## Get it free
+
+You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
+   or higher, which includes Claude Code.
+2. **Create a GitHub account** at [github.com](https://github.com) — your copy of the app will live there.
+3. **Fork Fractera** (the main repository, not this one): [github.com/Fractera/web4-node-starter-kit/fork](https://github.com/Fractera/web4-node-starter-kit/fork).
+4. **Copy the link to your fork:** the green **Code** button → the address that starts with `https://…`.
+5. **Paste the link into Claude for your computer:** the **Code** tab → **Local** → an empty folder for the project → paste the link
+   and send it. Nothing else to type.
+6. **In a few seconds (three minutes at most) a window opens in your browser.** It shows how the base installs and asks for one
+   thing: your Telegram bot.
+7. **Create the bot** with [@BotFather](https://t.me/BotFather) as the window shows and paste its token — or BotFather's whole
+   message — into the window.
+8. **Open your new bot by the link the window gives, press «Start» and confirm the start of the install.**
+9. **In 15–25 minutes the node is installed.** The install agent tells every stage in that chat; then the same bot becomes your
+   node's main agent, which writes first, and its «Пульт» button opens your own Telegram Mini App for managing the agents.
+
+> [!IMPORTANT]
+> **A computer with 8 GB of memory: the first install may take about 30 minutes.** Building the node's core needs about 14–15 GB of
+> memory and swap together — two builds measured on an 8 GB Linux server on 2026-11-13 peaked at 13.6 and 14.8 GiB. With less
+> memory the system moves the rest to disk, so the build slows down but does not break.
+
+Two rules: the node runs on **your** computer (a cloud session installs into a machine that disappears, so the install refuses there),
+and there is **one node per computer**: new sites and apps are elements inside it. A computer that already has Fractera gets a choice in
+the window — remove the old node and install the new one, or keep the old one.
+
+Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
+`claude` in an empty folder, paste the same link — the same window opens.
+
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
+
+## What a new node starts with
+
+The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+| Part | What it does |
+|---|---|
+| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together |
+| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template |
+| [Sign-in](https://github.com/Fractera/fractera-auth-starter) | who came and with which roles |
+| **Database** (you are here) | a SQLite file for every app |
+| [File storage](https://github.com/Fractera/fractera-storage-starter) | pictures, videos and documents |
+| [Vector store](https://github.com/Fractera/fractera-vectors-starter) | search by meaning |
+| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key |
+| [Knowledge graph](https://github.com/Fractera/fractera-graph-lightrag-starter) | things and the links between them |
+| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about» |
+| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites |
+| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node |
+| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet |
+| [Payments](https://github.com/Fractera/fractera-stripe-starter) | off until you enter your Stripe keys |
+
+New parts are born from two templates: the [custom one](https://github.com/Fractera/fractera-custom-item-starter) for apps and the [native one](https://github.com/Fractera/fractera-native-item-starter) for services. The exact versions are in the [README of the core](https://github.com/Fractera/web4-node-starter-kit#in-the-fractera-project).
+
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-data-starter"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-star.gif" alt="Star this repository on GitHub" width="400"></a>
+</p>
+
+## For developers
 
 A native element of the node, built on the Fractera native element template. It is the one element that opens the node's
 database file; every other element reads and writes tables through its doors.
@@ -8,7 +137,7 @@ split it on 2026-10-21 into native elements: **data** (this one, the database), 
 (search by meaning); the knowledge graph is the **graph** element. The former addresses `/media/*` and `/vectors/*` still answer
 here: the request is passed to the storage or vectors element as it is, and the answer comes back unchanged.
 
-## In the Fractera project
+### In the Fractera project
 
 The node's database: tables and journals of every element. It is the one element that opens the database file; every other element reads and writes through its doors, and files and vectors reach the storage and vectors elements through it.
 
@@ -25,7 +154,7 @@ that is a decision for the node owner, while a change inside the element is ordi
 reinstalled, save the element to your own GitHub repository in Build, GitHub. A newer Fractera version arrives through Update, which
 merges it with your commits, and the element's agent resolves a conflict.
 
-## Doors
+### Doors
 
 Every door but `/health` needs the node data key (`X-Data-Secret`, the installer writes the same `DATA_SECRET` to every element)
 or a privileged session (architect, admin, agent) checked by the node's auth element. A request that came through the Cloudflare
@@ -66,7 +195,7 @@ const r = await fetch(`${process.env.REMOTE_DATA_URL}/db/tables/products?limit=1
 const { columns, rows, total } = await r.json()
 ```
 
-## Whose tables (node step 654-1)
+### Whose tables (node step 654-1)
 
 The owner of the node, 2026-11-05: «объектное хранилище должно быть обновлено не только для использования глубинной памятью но и для
 использования просто внутри элемента»; in both node types — a single project and an app factory.
@@ -93,7 +222,7 @@ The owner of the node, 2026-11-05: «объектное хранилище до�
 New tables are declared by the element that owns them (`CREATE TABLE IF NOT EXISTS` through `/db/migrate` at its start);
 this element runs them and keeps the rows. There are no migrations.
 
-## Where things live
+### Where things live
 
 - `lib/data-store/` — the doors. The handlers of the former `server.js` moved here verbatim; `express-shim.mjs` gives them the
   Express shape (`app.get`, `req.params`, `res.json`) over Next route handlers, `app.mjs` assembles them in the former order.
@@ -102,13 +231,13 @@ this element runs them and keeps the rows. There are no migrations.
 - The database file — `APP_DB_PATH` relative to the element folder (`./data/data.db`), never in git.
 - The home page — `app/[lang]/(publicLayer)/_data/en.json`, `ru.json`.
 
-## Environment
+### Environment
 
 The node writes `.env.local` from `.env.example`: `DATA_SECRET` (shared), `APP_DB_PATH`, `STORAGE_URL` and `VECTORS_URL` (the
 neighbours, empty when not installed — the former address then answers 503 naming the missing element), `AUTH_SERVICE_URL`,
 `LIGHTRAG_API_KEY` (foreign, for `/service/rag/*`).
 
-## Extending
+### Extending
 
 - A new door: add the handler to a module in `lib/data-store/`, register it in `app.mjs`, and if it opens a new root segment —
   a route file `app/<segment>/[[...path]]/route.ts`, the segment in `DATA_DOOR_ROOTS` of `proxy.ts` and a line in
@@ -117,12 +246,12 @@ neighbours, empty when not installed — the former address then answers 503 nam
   and vectors; change them in all three at once. `scripts/check-element-key.mjs` (in `prebuild`) holds the key's test vector — the same
   in every store of the node.
 
-## What it does not do
+### What it does not do
 
 It does not keep files (storage) or vectors (vectors element) any more. The vector tables of the former store stay in
 `data.db` untouched until the owner decides to remove them; the vectors element works on its own copy.
 
-## Proven by
+### Proven by
 
 Step 550: the same requests to the former Express service and to this element return the same status and shape
 (`/code/scripts/agent-tokens/door-parity.mjs`), and the consumers of the node (deploy journal, A2A log, media on pages) work
@@ -130,7 +259,7 @@ after the switch.
 
 License: MIT.
 
-## Callers — who calls, whose key pays, whose history (core step 920)
+### Callers — who calls, whose key pays, whose history (core step 920)
 
 Every element of the node may call this element's doors. Three things are the same in every native element; everything else — the
 request, the settings, the provider — is its own. Keep this section when you rewrite the README, and name your integrations in it.
