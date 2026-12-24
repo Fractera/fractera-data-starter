@@ -1,7 +1,7 @@
-# SQLite database for AI agents: a separate file for every app
+# SQLite database starter: every app and agent gets its own file
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect"><img src="public/images/readme/sqlite-database-for-ai-agents.jpg" alt="Fractera | SQLite database for AI agents: a separate file for every app" width="880"></a>
+  <a href="https://fractera.ai/en/starters/database"><img src="public/images/readme/database-starter.jpg" alt="Fractera | SQLite database starter: every app and agent gets its own file" width="880"></a>
 </p>
 
 **Agents get tables, and nobody reads a neighbour.** This service is the database of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node: it alone opens the files, and every app works through its doors with a key of its own.
@@ -38,13 +38,13 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-sqlite-database-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the SQLite database starter does
 
 - **A database for each app.** The file appears at the first call. Two apps may both have a table `products`, and neither sees the other one.
 - **Plain SQL.** An app creates its tables and asks its questions through a door; commands that would lead out of its own file are refused.
@@ -52,11 +52,13 @@
 - **Journals of the node.** The history of deployments and the talks between agents are kept here too.
 - **Clean goodbye.** When you delete an app, its file is found, measured and removed, and no other file is touched.
 
+For example: a bakery and a bookshop run on one computer. The bakery's agent drops its orders table by mistake, and the bookshop goes on taking orders, because its tables are in another file behind another key.
+
 ## How it works
 
 The key of an app is made from the secret of the node, so the database checks it by itself and asks nobody. Files and vectors live in two neighbour services, [storage](https://github.com/Fractera/fractera-storage-starter) and [vectors](https://github.com/Fractera/fractera-vectors-starter); their usual addresses go through this one.
 
-More about it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
+The same starter told at length, with a call you can copy: [SQLite database starter](https://fractera.ai/en/starters/database). The idea behind it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
 
 ## Where it ends
 
