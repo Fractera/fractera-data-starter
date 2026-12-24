@@ -60,7 +60,7 @@ A bakery and a bookshop run on one computer. The bakery's agent drops its orders
 
 Everything on the node keeps something: accounts, settings, payments, your apps. One service that alone opens the files gives all of them the same border, the same backup and the same clean removal, including the apps you have not thought of yet.
 
-## Claude Code lives inside: finish it for yourself
+## A Claude Code agent lives inside: finish it for yourself
 
 Everything above runs on day one. The rest is a sentence away: a nightly copy, a read-only key, a report on size. The Claude Code agent of this service writes it in this folder.
 
