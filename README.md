@@ -38,7 +38,7 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it solves](#what-the-sqlite-database-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-pinecone-and-qdrant) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-sqlite-database-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-supabase-and-turso) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
@@ -62,28 +62,28 @@ Everything on the node keeps something: accounts, settings, payments, your apps.
 
 ## What is inside
 
-- Index: sqlite-vec 0.1, a vec0 table. Divided by collections, nearest rows only.
-- Records: SQLite, better-sqlite3 11. The text, your table and number, the owner.
-- Numbers: the service of local embeddings. 384 numbers, about 50 languages.
-- Score: exact cosine. Counted again for the rows found.
-- Lock: HMAC-SHA256 key of the app. Only its own collections.
-- Doors: Next.js 16.2, HTTP. Four calls.
+- Engine: SQLite, better-sqlite3 11. A file per app, opened at its first call.
+- Doors: Next.js 16.2, HTTP and JSON. Any language can call them, no driver.
+- Lock: HMAC-SHA256 key of the app. Opens only that app's file.
+- Guard of SQL: a check before the engine. Refuses commands that leave the file.
+- Journals: tables of the node. Deployments and the last 10,000 talks between agents.
+- Passage: one address. Files and vectors are reached through it too.
 
 ## Input and output
 
 | Request | It takes | It returns |
 |---|---|---|
-| `POST /vectors` | a collection, a text, your table and number | the record; the same id replaces it |
-| `POST /vectors/search` | a collection, a question, how many (up to 100) | texts with scores, the closest first |
-| `DELETE /vectors/<id>` | the id | deleted or 404 if it is not yours |
-| `GET /vectors/status` | the key | the model, the state of the index, your count |
+| `POST /db/migrate` | SQL and its values | rows or the number of changes |
+| `GET /db/tables` | the app's key | its tables |
+| `GET /db/tables/<name>` | a search, a limit up to 1,000 | rows, never columns with passwords |
+| `PATCH /db/tables/<name>/rows/<id>` | new values | the changed row |
+| `GET /db/whoami` | the key | which app and which file it opens |
 
 ```
-POST /vectors
-{ "collection": "faq", "text": "Delivery takes two days.", "refId": "17" }
+POST /db/migrate
+X-Element-Key: <the app's own key>
 
-POST /vectors/search
-{ "collection": "faq", "query": "How long is shipping?", "k": 3 }
+{ "sql": "SELECT name, total FROM orders WHERE paid = ?", "params": [0] }
 ```
 
 ## What you get
@@ -94,17 +94,15 @@ POST /vectors/search
 - **Journals of the node.** The history of deployments and the talks between agents are kept here too.
 - **Clean goodbye.** When you delete an app, its file is found, measured and removed, and no other file is touched.
 
-## Compared with Pinecone and Qdrant
+## Compared with Supabase and Turso
 
-|  | This starter | Pinecone | Qdrant Cloud |
+|  | This starter | Supabase | Turso |
 |---|---|---|---|
-| Where the data is | your computer | their cloud | their cloud or your servers |
-| Start | installed with the node | an account and a key | an account and a key |
-| Free of charge | without a limit | a starter plan with limits | 1 GB of memory, 4 GB of disk |
-| Paid | none | $20 a month, then from $50 | by usage |
-| Numbers from text | inside, free | inside, by tokens | inside for chosen models |
-| Search by words and meaning together | no | yes | yes |
-| Millions of records | not measured | made for it | made for it |
+| Where the data is | your disk | their cloud | their cloud |
+| Engine | SQLite | Postgres | SQLite family |
+| Free of charge | as many apps as fit | 2 projects, 500 MB each | 100 databases, 5 GB |
+| What happens when idle | nothing | a free project is paused after a week | works on |
+| Paid | none | from $25 a month | from $4.99 a month |
 
 The facts about the others are from their own pages, 24 December 2026.
 
