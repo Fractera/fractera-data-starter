@@ -38,13 +38,55 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-sqlite-database-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-sqlite-database-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-pinecone-and-qdrant) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the SQLite database starter does
+## What the SQLite database starter solves
+
+Let agents write SQL and one day a wrong query will run. In a common database that day belongs to everybody. Here each app owns a file, so the damage ends at its border, and there is no connection string to lose.
+
+A bakery and a bookshop run on one computer. The bakery's agent drops its orders table by mistake, and the bookshop goes on taking orders, because its tables are in another file behind another key.
+
+## What is new
+
+- **The border is a file.** SQL that tries to attach, copy out or load an extension is turned away before the engine sees it.
+- **A key nobody stores.** It is computed from the name of the app and the secret of the node, so a thief finds no list.
+- **No way in from outside.** The public tunnel gets 404 whatever key it shows.
+
+## Why every Fractera server has it
+
+Everything on the node keeps something: accounts, settings, payments, your apps. One service that alone opens the files gives all of them the same border, the same backup and the same clean removal, including the apps you have not thought of yet.
+
+## What is inside
+
+- Index: sqlite-vec 0.1, a vec0 table. Divided by collections, nearest rows only.
+- Records: SQLite, better-sqlite3 11. The text, your table and number, the owner.
+- Numbers: the service of local embeddings. 384 numbers, about 50 languages.
+- Score: exact cosine. Counted again for the rows found.
+- Lock: HMAC-SHA256 key of the app. Only its own collections.
+- Doors: Next.js 16.2, HTTP. Four calls.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /vectors` | a collection, a text, your table and number | the record; the same id replaces it |
+| `POST /vectors/search` | a collection, a question, how many (up to 100) | texts with scores, the closest first |
+| `DELETE /vectors/<id>` | the id | deleted or 404 if it is not yours |
+| `GET /vectors/status` | the key | the model, the state of the index, your count |
+
+```
+POST /vectors
+{ "collection": "faq", "text": "Delivery takes two days.", "refId": "17" }
+
+POST /vectors/search
+{ "collection": "faq", "query": "How long is shipping?", "k": 3 }
+```
+
+## What you get
 
 - **A database for each app.** The file appears at the first call. Two apps may both have a table `products`, and neither sees the other one.
 - **Plain SQL.** An app creates its tables and asks its questions through a door; commands that would lead out of its own file are refused.
@@ -52,7 +94,21 @@
 - **Journals of the node.** The history of deployments and the talks between agents are kept here too.
 - **Clean goodbye.** When you delete an app, its file is found, measured and removed, and no other file is touched.
 
-For example: a bakery and a bookshop run on one computer. The bakery's agent drops its orders table by mistake, and the bookshop goes on taking orders, because its tables are in another file behind another key.
+## Compared with Pinecone and Qdrant
+
+|  | This starter | Pinecone | Qdrant Cloud |
+|---|---|---|---|
+| Where the data is | your computer | their cloud | their cloud or your servers |
+| Start | installed with the node | an account and a key | an account and a key |
+| Free of charge | without a limit | a starter plan with limits | 1 GB of memory, 4 GB of disk |
+| Paid | none | $20 a month, then from $50 | by usage |
+| Numbers from text | inside, free | inside, by tokens | inside for chosen models |
+| Search by words and meaning together | no | yes | yes |
+| Millions of records | not measured | made for it | made for it |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+Thousands of writes a second, live subscriptions or a team of database people: take Postgres, for instance at Supabase. Fleets of SQLite in the cloud: Turso.
 
 ## How it works
 
