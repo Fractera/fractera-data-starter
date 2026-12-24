@@ -60,6 +60,12 @@ A bakery and a bookshop run on one computer. The bakery's agent drops its orders
 
 Everything on the node keeps something: accounts, settings, payments, your apps. One service that alone opens the files gives all of them the same border, the same backup and the same clean removal, including the apps you have not thought of yet.
 
+## Claude Code lives inside: finish it for yourself
+
+Everything above runs on day one. The rest is a sentence away: a nightly copy, a read-only key, a report on size. The Claude Code agent of this service writes it in this folder.
+
+Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
+
 ## What is inside
 
 - Engine: SQLite, better-sqlite3 11. A file per app, opened at its first call.
