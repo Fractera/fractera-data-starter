@@ -44,9 +44,7 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the SQLite database starter solves">
-
-## What the SQLite database starter solves
+## <img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the SQLite database starter solves">What the SQLite database starter solves
 
 Let agents write SQL and one day a wrong query will run. In a common database that day belongs to everybody. Here each app owns a file, so the damage ends at its border, and there is no connection string to lose.
 
@@ -60,17 +58,13 @@ A bakery and a bookshop run on one computer. The bakery's agent drops its orders
 - **A key nobody stores.** It is computed from the name of the app and the secret of the node, so a thief finds no list.
 - **No way in from outside.** The public tunnel gets 404 whatever key it shows.
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
-
-## Why every Fractera server has it
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">Why every Fractera server has it
 
 Everything on the node keeps something: accounts, settings, payments, your apps. One service that alone opens the files gives all of them the same border, the same backup and the same clean removal, including the apps you have not thought of yet.
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
-
-## A Claude Code agent lives inside: finish it for yourself
+## <img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">A Claude Code agent lives inside: finish it for yourself
 
 Everything above runs on day one. The rest is a sentence away: a nightly copy, a read-only key, a report on size. The Claude Code agent of this service writes it in this folder.
 
@@ -126,9 +120,7 @@ The facts about the others are from their own pages, 24 December 2026.
 
 Thousands of writes a second, live subscriptions or a team of database people: take Postgres, for instance at Supabase. Fleets of SQLite in the cloud: Turso.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-certificates.webp" alt="Fractera | How it works">
-
-## How it works
+## <img align="left" width="150" height="164" src="public/images/readme/launch-certificates.webp" alt="Fractera | How it works">How it works
 
 The key of an app is made from the secret of the node, so the database checks it by itself and asks nobody. Files and vectors live in two neighbour services, [storage](https://github.com/Fractera/fractera-storage-starter) and [vectors](https://github.com/Fractera/fractera-vectors-starter); their usual addresses go through this one.
 
@@ -142,17 +134,13 @@ The same starter told at length, with a call you can copy: [SQLite database star
 - On a home computer the files of all the apps belong to one user of the system: the border is held by keys and by a guard over the agents, not by the operating system.
 - It is SQLite on one machine. We have not measured the load.
 
-<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
-
-## How a native element differs from a custom one
+## <img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
-
-## Get it free
+## <img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
 
@@ -187,9 +175,7 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
-
-## What a new node starts with
+## <img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
 
